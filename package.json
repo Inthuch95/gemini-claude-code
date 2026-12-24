@@ -1,0 +1,25 @@
+{
+  "name": "gemini-claude-code",
+  "version": "0.1.0",
+  "description": "Standalone local CLI and Anthropic Messages API proxy for Google Gemini Enterprise and Antigravity models with Claude Code",
+  "type": "module",
+  "bin": {
+    "gemini-cc": "./src/cli/main.ts"
+  },
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "security-check": "node --experimental-strip-types scripts/security-check.ts",
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "check": "npm run typecheck && npm run security-check && npm test"
+  },
+  "dependencies": {
+    "undici": "^8.11.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}

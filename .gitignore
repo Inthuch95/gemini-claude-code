@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.bmad-render/
+*.log
+.DS_Store
+_bmad-output
