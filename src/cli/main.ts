@@ -4,10 +4,12 @@ import { randomBytes } from "node:crypto";
 import { appendFileSync, mkdirSync, realpathSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { runMcpServer } from "../mcp/server.ts";
 import { startProxyServer } from "../server/server.ts";
 import type { ThinkingEffort } from "../types/upstream.ts";
 import { listAccounts, removeAccount, switchAccount, upsertAccount } from "../upstream/accounts.ts";
 import { getConfigDir, loadConfig, saveConfig } from "../upstream/config.ts";
+import { DEFAULT_IMAGE_MODEL, generateImage } from "../upstream/image.ts";
 import { loginWithGoogleOAuth } from "../upstream/oauth.ts";
 import { Logger } from "../utils/logger.ts";
 import { maskEmail } from "../utils/security.ts";
@@ -57,7 +59,35 @@ Usage:
   gemini-cc project [subscription | <gcp-project-id>]
   gemini-cc serve [--port 8787] [--thinking medium] [--debug]
   gemini-cc claude [--thinking medium] [--debug] [-- <claude-args...>]
+  gemini-cc image <prompt> [--model ${DEFAULT_IMAGE_MODEL}] [--aspect-ratio 1:1] [--out <path>]
+  gemini-cc mcp                                    Run stdio MCP server exposing generate_image
 `);
+}
+
+function parseImageFlags(args: string[]): {
+  prompt: string;
+  model?: string;
+  aspectRatio?: string;
+  outputPath?: string;
+} {
+  let model: string | undefined;
+  let aspectRatio: string | undefined;
+  let outputPath: string | undefined;
+  const positional: string[] = [];
+
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (arg === "--model" && args[i + 1]) {
+      model = args[++i];
+    } else if ((arg === "--aspect-ratio" || arg === "--aspect") && args[i + 1]) {
+      aspectRatio = args[++i];
+    } else if ((arg === "--out" || arg === "-o") && args[i + 1]) {
+      outputPath = args[++i];
+    } else {
+      positional.push(arg);
+    }
+  }
+  return { prompt: positional.join(" ").trim(), model, aspectRatio, outputPath };
 }
 
 function ensureServeToken(): string {
@@ -194,6 +224,28 @@ export async function runCli(argv: string[]): Promise<number> {
     } finally {
       await proxy.close();
     }
+  }
+
+  if (cmd === "image") {
+    const flags = parseImageFlags(args);
+    if (!flags.prompt) {
+      throw new Error(
+        `Usage: gemini-cc image <prompt> [--model ${DEFAULT_IMAGE_MODEL}] [--aspect-ratio 1:1] [--out <path>]`,
+      );
+    }
+    const result = await generateImage({
+      prompt: flags.prompt,
+      model: flags.model,
+      aspectRatio: flags.aspectRatio,
+      outputPath: flags.outputPath,
+    });
+    console.log(result.path);
+    return 0;
+  }
+
+  if (cmd === "mcp") {
+    await runMcpServer();
+    return 0;
   }
 
   throw new Error(`Unknown command "${cmd}". Run \`gemini-cc --help\`.`);
