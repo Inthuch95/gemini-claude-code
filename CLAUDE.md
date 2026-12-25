@@ -68,3 +68,11 @@ Key CLI subcommands (`src/cli/main.ts`):
 ## Testing Conventions
 
 Tests use Node's built-in `node:test` and `node:assert/strict` with no external test runner. `startProxyServer`, `sendUpstreamRequest`, and OAuth helpers accept injectable dependencies (`upstreamCaller`, `fetchImpl`, `refreshFn`, `logger`), and tests isolate filesystem state via `GEMINI_CC_CONFIG_DIR` and `GEMINI_CC_CLAUDE_BIN`.
+
+<!-- OPENWIKI:START -->
+
+## OpenWiki
+
+@AGENTS.md
+
+<!-- OPENWIKI:END -->

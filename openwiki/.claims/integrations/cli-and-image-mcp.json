@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7b06a3bf54286fad0fbcac960a182149cf3ae146f8f394aceb263a554398d062",
+  "claims": [
+    {
+      "id": "claim_8e3e1c5b59254a679b66ad16496b0400",
+      "statement": "gemini-cc serve persists a generated gcc_<48-hex> auth token in config.json as serveAuthToken and binds port 8787 by default, whereas gemini-cc claude creates an ephemeral in-memory gcc_sess_<48-hex> token on port 0, logs to <configDir>/proxy.log, spawns GEMINI_CC_CLAUDE_BIN or claude, and closes the proxy on exit.",
+      "evidence": [
+        {
+          "resource": "repo://src/cli/main.ts#L165-L227",
+          "version": "repo-lines-v1:sha256:ebf2f877f583fbcfdc7215d0b0e7cec7b14d15e08f1bd5c84ec3461c35d746ed:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxNjU2N2QwN2QzODU4MGM2MDJjODJkMzI3M2QxZGE0YjcwZjI4MmIyYWY0ZGJlYzUwNzIxNzNlZDlkMDQzMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmYTA5OTNlZTZkNThmNTQ4MmM1N2JhYWUyOGU2ZDgwNTBjNjE1MmU4MGM5ZTdkZDA1N2E1YWY1NDlkZjk0NjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzNDYwNWRjMTdlZmJmNWQwNjRjZDhlMWU0MzhmMjVkZjE1NTZjOWRhZjE5NmFjYjEzNDc2NzIzYzczODJmZWMifQ"
+        },
+        {
+          "resource": "repo://src/cli/main.ts#L93-L99",
+          "version": "repo-lines-v1:sha256:5f5e349bfbaeb0013f235bef298c60fda046f44c32be4945463890bdddf4c6b3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjM1YzM1MWY3NzI2ZTFjYzg5NTUzYTNmNDNjODA1YmY3NjEwNzE2ODVjYTk3ODkzNjZlZmZkNzYyOWFlYmYwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGVlOTA5MGViMzc1ODRhMmI4MTFmNGQ1M2E2ZmU4ZWQ1YWJjNDc3M2Y0YWE0NDRjYzNjZmFiMTcxYTBhY2YwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzhiNTY4Mzk2ZjMyYmMwYjJiMTNhZTcxZjk5NjQ1ZjMzOThhZDc3M2FlMzgyZTg5Y2U2YTg5ZGU4N2EzZjgyZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fcbcbcb4c915409299a61235ef7aa945",
+      "statement": "generateImage defaults to gemini-3-pro-image, validates aspectRatio against VALID_ASPECT_RATIOS, sends responseModalities [\"TEXT\", \"IMAGE\"] to Subscription or Enterprise endpoints using active config and OAuth credentials, and rejects empty prompts or invalid aspect ratios.",
+      "evidence": [
+        {
+          "resource": "repo://src/upstream/image.ts#L100-L155",
+          "version": "repo-lines-v1:sha256:e67054d93cf0bd2c92b7876f5cd8c3f55e94b46222b880773d19a88faa0d7cac:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlMmRkODBhNWNjZjU3NTY0YjAwM2ZiODhiNDNiMDc5ZjcxZjRjZmY5YTY2MjZkYTRhZDdjNTZlMzQwN2Q4NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5MmE1MjE0MmM0OGYyZjZmNGJkZTE2OWU2NWMxOWEzYmQ2MTJlMDAzYjI0YzIyMjJmMmVhNGI0OThiNjNhMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzZGM1MDkyYzllZWZjN2IwMjhjZTA4ZmY3Y2NmZWE5YmExMTE4NDI0ZWY4YjY5M2E1ZTY2NDM0NTg2OGRkMDAifQ"
+        },
+        {
+          "resource": "repo://src/upstream/image.ts#L14-L27",
+          "version": "repo-lines-v1:sha256:41d2c5e229bb841cb9533afe675740d0f4120b83d3d34aefb6bb208d47f6809f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwMGY0Nzk4NjE5NmYzMjFjMmIwZTc2MTU2NWZkMmFjZThmMDFiNGZhMjJiMmU4YmRhNTg5M2VkNWUzZWMxZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZTI2Y2Q5MjM2NmY2MGQ4ZWQ5MmQwMjM5ZjA3ZmVmNzRjYWMxNGFhNjlhZGRmOWMyY2MwZDExZWIwMGE0NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3Yjc4ODkxYWEyYjQ3MzY4ZTg3YjIwMDQ0NzQ1ZjNkYmE2NmU2YzFmYjJjZmNmOWM4MGEwMGFmYmFjYTYxOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzNjAyMTY2MjQyOGFjNzFmMDAyMjE3ZGQ1MGRlMGNhNGI4MjYzOThkM2FlOTQ4NWZkNzBiYWVlMmY2MzJhNzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bb3619c6f6a44dab86c17c7b81a9290e",
+      "statement": "generateImage extracts the first inlineData image part from SSE or JSON response chunks, writes decoded binary bytes to outputPath or ./generated-images/image-<timestamp>.<ext>, and throws when the model returns no image.",
+      "evidence": [
+        {
+          "resource": "repo://src/upstream/image.ts#L161-L196",
+          "version": "repo-lines-v1:sha256:819333d7724bc6e76374ae7aad0c829f10dde44a53005d25f31ce457477cd71d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5ODY5NzQwMmJiMmI2NjNjY2MyNDBmZjNlY2QwZmJjMDI4Yzk3NTA0NWVjODNlNDZkOTc0NTMxZTY0MTY4Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2MDlmZGU0YjRkNjM2NDM3Mzc0ZWNmMWViMDRlZTY5MmY4NzY4MDNiYjEwMmEwOTBlNGFmMTk3NGU0ZDAyZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/upstream/image.ts#L46-L98",
+          "version": "repo-lines-v1:sha256:6010ff54a0b58d49cdd0804196a335128b2a8c10422dc18bf1275452af9731f8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZjllMzg1MTEzYjNiZWIxNTg3MzljZjA0YzNhYjgzNmU3NDlmNDZmZmM4YTFhMzU2NjJiOWM4NThkMmFmOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1YzY3MjFiYmU4Yjc1ZTY2ZGE5OWU3YzYyYjAwNTBkNjRmOThhZThkZTljYWYzMzUwNjUzMjA3ZDljZGQxOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0YTEzMGMwZmU2NGJiMDgwYzNmOGJiZTVkNjU1MWNjZTYyOGY3MWM0MWU2NTFjYWQyMjZiNzBhYzQ2NTM2MTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_190bc472ab3a4878b172ab3768b9bcef",
+      "statement": "runMcpServer and handleMcpMessage implement a newline-delimited JSON-RPC 2.0 stdio MCP server exposing generate_image, echoing initialize protocolVersion, ignoring notifications, and returning redacted isError tool responses when generation fails.",
+      "evidence": [
+        {
+          "resource": "repo://src/mcp/server.ts#L157-L180",
+          "version": "repo-lines-v1:sha256:281bc0aeebc1b8fc05c0259b7584e1f32cf80823b0f8ba6d344534cd937ab30d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwNDEzN2YwYzUxYWQwMzk4ZGMwOTNiYWUwYmVkYzRjOTJiNDIyODlkNzIxYTJhMjg1OWVkZDhhMzg2YjE4MGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/mcp/server.ts#L29-L59",
+          "version": "repo-lines-v1:sha256:0f27568384ee8d74dcd0fe95d56602fe1563db2b08b6be92d3b7ce24e3309917:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwZGE0NjU0M2Y1MDc5MzQyN2ZjMzZiNjRiYzNlNGE1M2ZlZWE0Y2U1MmYwMGY1OWI2MWMzZjQxMDE0NTkyOWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViZjgxNjE0NjU3NzVmN2IyMzcxZjc5M2NlMjQyMmQ2ZDU2MjM4ZTdhMzJiZWViMTIwZDdkNDJhOTIwNzkxMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjNGI4NjAzNWZjMDhmYzRjOTk4N2M2ZjE2YmY5MjZjMjQxMmE2NGE4YzIwODhkMjFlM2M0MWI5NGJhNWFjNTkifQ"
+        },
+        {
+          "resource": "repo://src/mcp/server.ts#L61-L155",
+          "version": "repo-lines-v1:sha256:27d92e5a7fc4e5513d0661148c18ff19051a9b8cd68afbd8a6c49b306c8053ed:eyJzZWxlY3RlZExpbmVDb3VudCI6OTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlNjZhODc5MDRlYzM2OWE4NWE2ZWZhMTFhYzg0NmJjNTI1OGIzZGMyMjg4NWZiN2RjMGU2NjVmNGU2NWI0N2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4YTkxNzU5NzJmZTE1ZTJhOTY0MWFiMTMxZjU3MWU2YzdjYWJjYTA2ODM3NjJlYmE1ZjIzNTNlNDgzYzNkNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4MjI2MDY1Y2JiODM5NDM5ZGRkMmRiYjk0NmZiZmY1ZWY2ZDkyNTU1MDJhNWNlMWFlZDU3OGZhNzlhODRhMDgifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-25T08:22:49.293Z"
+  }
+}

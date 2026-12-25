@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:2b2d6f03e16d3f99fc85c66727d59c714c5ba1574d74cd00e99fc0e7e3f53a1b",
+  "claims": [
+    {
+      "id": "claim_540de7ed5b4d4d649c1c606293eb7961",
+      "statement": "resolveModelRoute maps Claude opus/sonnet/haiku tiers to gemini-4-neon, gemini-4-argon, and gemini-4-hydrogen by default, prioritizing explicit effort-suffixed Gemini model IDs over Anthropic thinking.budget_tokens and configured defaultEffort, and clamping effort per model via SUPPORTED_EFFORTS.",
+      "evidence": [
+        {
+          "resource": "repo://src/translator/models.ts#L21-L48",
+          "version": "repo-lines-v1:sha256:3b757d02dd23eb122b8ecebe408c8bb90d721357aa6b8a35b33af7f8d895b1f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwY2ZmOGQwMmNmNTEzMDc4YjBlYjU0MTQxN2NkMWZkODBmMmNlMWVkMmFlNDRjMjlhYmI2YTIzY2ZjOTk0N2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxZjhjOGRhNTc4MTZhM2MwNzc0YTRkODJiNjA2ZjRmNGJkMzI5OTUwYjMwOWZmNjE1NmE1NGYxMmMwMWViZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmZjc4OWZmN2NiMjQzYzQ2ZTAxODNhMDdiZGY1ODVmYmY1MDEwMDQ4OWQ3OWVkMTFjYWE1NzRkM2E2ZjNhMWYifQ"
+        },
+        {
+          "resource": "repo://src/translator/models.ts#L4-L19",
+          "version": "repo-lines-v1:sha256:c04be57339637adf41efbcb1f8a98f74e056cef047dd5fb8e095a241ac084fc4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5M2Y3ODYzZDBmN2ZlNGFkYjZmMjRlN2M0N2YxNjNmMWFmNzQ0NDEyODIwZDgyM2ExZTkwMTViNGRlZjZlNWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxNTljYjk2MDZjZDQ0MzdmMTdiMzIzZDQ5YzQ3NTJhYWYyOGYwMDg4ZjE4MTZhYWU1ZThkOThiNDEyMjgxYjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzOTI2ZTU2YjUzY2NiM2IyNzUxOTVhMzI5ZmNkNjczZjgzNGVhZTdiMmI5YWJjMTU3MTdlMzdkMmE3ZjAxYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlNzE1NzY5NzFjYmNmYTBlZmIwMjI5ZWY0NDM5NzQ3ZTcyNGZkNjU5YzFlYjIxNjllOWVjMGUzYzMzNzRlZjQifQ"
+        },
+        {
+          "resource": "repo://src/translator/models.ts#L50-L100",
+          "version": "repo-lines-v1:sha256:865c9bb96d5d27ea7806b28cd058f95c39258976ceb367fca5e58db123e65f4f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmOWFjNzRkMTkwZTE5MDE1YjE4ZmE3MzEyNGZiYTQyYWJkZjIyYWEzMzIzNDk2NzBmM2RhYjk5ZTYwYjliZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyYzFjMjZkYjkzMzMzZmEyMmQxZTMyOWU3MDFhMmYxOTczNmVjMjBkMmQ1YmI2NGY0MTE4ZmQ2MzA4MDY3MjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2f90a88f89304077b659c2436f39eb41",
+      "statement": "translateAnthropicRequest strips cache_control from system prompts and tools, sorts tool functionDeclarations deterministically by name for implicit prefix caching, and sets thinkingConfig.includeThoughts to true unless thinking.type is disabled.",
+      "evidence": [
+        {
+          "resource": "repo://src/translator/request.ts#L129-L141",
+          "version": "repo-lines-v1:sha256:69ade7ebb44e384cb0e6aeee40a5bd6b7a0e7385ca5da3dba86ec83c3e04170e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZGUxYzlhNTRmZTI3Nzg1ODdmNWFiMTNjYTdkMzI0OTZhYjRlMDRiZmE4MDg2YmE1NmVjYWUxYTUxMWE4MDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyNzliNjgwNTIwZWQ1MjZkY2M0YzhhYTM3MzUyNzU5MGUyODE5NWU0MGZiZTYxMDdlMWU1YjQ5NWE0NTc3MzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1NzUzZDE3Y2VjZDEwMDI1OGViMDAzY2U1ZTNiZmIwNTFiMWYzMTMzYTQ1Yzk1MGQ1ZWIxYzY1ZTI1NzE1NWYifQ"
+        },
+        {
+          "resource": "repo://src/translator/request.ts#L221-L228",
+          "version": "repo-lines-v1:sha256:f2b2369b6bb0ca9204402931347cec8103454519e9e3555efd3a80b9d3f2526a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWNmODY4Yjk0ZmIzYzQ3NWMwM2M5OTFkNjMxNTk1NTYzNWFmMDlmOTBjMjU0NTM4YTc3NjZjMzZmNmM0ZWYxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJhMmNiMjVhMTIyYjQ0MjIxYTYyMzRlYzY2MGE3YjVmYjdmOWJkZTdiM2I5ZTJiM2M1NTlhMGQ5NmZhYzczOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjZmZTc5ZjhkZWJlMmQ5NDU4MDA3ZDEzZWI1MTM0ZjIzNDQzYzc3Y2Y5M2M5Mzg1ZjUwM2UyOGJlNTNhNjgwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWZhMDA1YTJmZTc3NWU3MWZlMGIxOGU1ZTUwMzdkODlmYzQyOWRkNjJkYzFkZGQ0NWFiMGM2ODlkMjU3NWM4ZSJ9"
+        },
+        {
+          "resource": "repo://src/translator/request.ts#L50-L64",
+          "version": "repo-lines-v1:sha256:63ce0ff2e6349e6046e106015011797c5c32673dd06eadd19fb285debd2ca10c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyZTQyZDEzYzY4MjNkNDFkYTRlYzA4ODU4ZWYwMTk0OTE3NWEzMDhkZjRmZThlMjhkOWNlMGJmZTZiMTRhZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0YWMwYTVkOTZkNDhjZDdhMzFlNzQ4NTNjNmNjYjVlZDM0ZDgyZGM3MDUxZDNiZDNjNjZjNzY3OWJkZjYyN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2ZmJlYzM0YzliYmYzODdkMjVhMDJiNzBmNjE4ZDZjZmIwZDg4MzFiNmMxZmYwYmVkOTU0OGY2ODIwOTk4OGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7ec3e19ce00743da96e35f8d08da27cd",
+      "statement": "sanitizeGeminiSchema recursively filters tool input_schema objects to ALLOWED_SCHEMA_KEYS, converts const keywords into single-element enums with inferred types, and converts nullable type arrays into scalar types with nullable set to true.",
+      "evidence": [
+        {
+          "resource": "repo://src/translator/request.ts#L66-L127",
+          "version": "repo-lines-v1:sha256:41937df16959f7a67dfd6ddf2c6e6591a502a6ef17e24e971072e818b59a45aa:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjNmMzNWM1N2RhNjg5ZDc0N2FlNjFkNTM2ZTBiZjg5ZjUyZWE4Y2I0MmM3NzMwMTJiM2UxM2I2Y2ViYjZhNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4NjU4YWY3YjEyMGEwMjY5YWY5Y2MwZTE5NzE5ODA4ODk1NGExMmRkMWMxMjVhNWU1NmQ5ZmYyNGU4NGI5MDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwOGFhZTQxZWE3NTI4NTUxNmFkNmQ0NDJhMTM0OTkwNzU5YzNkODEyMWU1MTRjNWM5NzE2NzAwNGM0OGY5MmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0063a227d5a546c284787aca35d0a95e",
+      "statement": "ThoughtSignatureCache maintains a 512-entry LRU map that captures thoughtSignature values from streamed Gemini functionCall parts in AnthropicSseTranslator and reattaches them to matching tool_use blocks on subsequent turns in translateAnthropicRequest.",
+      "evidence": [
+        {
+          "resource": "repo://src/translator/request.ts#L11-L43",
+          "version": "repo-lines-v1:sha256:72061ae0e0995caebe37157e1c922bb6c3c86ec751d9881d8badfad2fec57e1e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhNzI4ODEyZGE4YmNlYjJlYTljZTlhNDE5NjRmMDdlMjcwY2Y5OGE2MDcyN2M2Zjg4Njg1YzkwZTFhNDgzM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzODA3Mjc2YTczMjc3ZDE0OTQ2MDBkMWNlNjkzOTg0MmM5MzljYjNmODA5ZmZjMDdiNDU5NmFiY2I1NmUyMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyNWQ5NjFjNGJhNmFmOGIxMjY5Mzg0OTcwZmExYjVhMGRhNGNkMzU0OGZiOTA3Y2Q5MzU3Y2FmMjExNTViMTIifQ"
+        },
+        {
+          "resource": "repo://src/translator/request.ts#L192-L199",
+          "version": "repo-lines-v1:sha256:d1ef0d76f7fa9eb6c47d633d4ba6d39d1431592a60ef4e45301ecd58c9e1242c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDViZTc5MDliNmNmOTRiYTUwNjc0Mjk4ZTQxOGExZmI1ZWY1NTcxOWFlOWI0M2QxNmVhZWE3MzVhNmEzOGU0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTljMTM1OTA2NjU2MzIzZDFjNWVhNDE2NTRlZTY2YWZiNTg1YWNkY2ZhZWFjYTEyMWQ1ZTMwYmYxOTNlZWRkNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzQxNTZkNjVmN2U0NmY0ZjBmMGE4ODlmNzY1YzJiZTMxYzU3MmFkYzY3MjdmOWYyMTMxM2QwOGQxOWM2NzNiNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjQ0MzQ5MmNhYjlkMTg0ODlmNzBiZjc3NjViZWEyMDlkNzJmMDNjMzRiOTE4N2JhMDM5ODQyYTJjZWE4NTFhOCJ9"
+        },
+        {
+          "resource": "repo://src/translator/sse.ts#L110-L119",
+          "version": "repo-lines-v1:sha256:4a7dd4baca632d32fca9a96fb8e565e5eee123fe9523e15c3a1e9fea310234eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkMDNmYzMwYmMxNWNjODAwYWU1ODFkNTAxOGNkYTk1YTU0YjI3NTBjMDBhYTc5OWY0MGU5Y2QzZTY1N2Q0ZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2Y2RiNzljMzdiNjlhOWU5YzhkNzQ0MmRlNzg4N2RlMWUwMTE1OWFkNDlmMDA3YjMyMmM0ZWE1ZGFlN2YwMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwOTYxMTQ5YWNjM2YzMDgwMGZlMzc4MjAyNDEyNmUxNWZiODQ5ZGQ2NDc1MzIwZGMzNWJmMjI3YWJmZWM1ZGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_acf34f25ad2a49f2ab3765645085aed8",
+      "statement": "AnthropicSseTranslator maps Gemini cachedContentTokenCount to cache_read_input_tokens while deducting it from input_tokens, sums candidatesTokenCount and thoughtsTokenCount into output_tokens, and resolves stop_reason to tool_use, max_tokens, or end_turn.",
+      "evidence": [
+        {
+          "resource": "repo://src/translator/sse.ts#L176-L198",
+          "version": "repo-lines-v1:sha256:a272de2bb51a2c2292b27d9b0771462abce9b2fdfaa471fe556e09d0ec3fc3e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxNTg4YzFiNjlmZDAyOGZkZTgyYjQwZDU2MWZmNjc3ODBlMThlZjgwNTY4MjJmODdhM2RjMWUwOGY4Mzg3YTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1N2QwYjVhMWU0OTIxM2M0ZGZkZTMwOTBhYzY3ODMxYmVhNzdlNTM2MDQ4YjY3YzJjZGM4NjRmZWQ4NGYxYjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0ZGUzYTdmYmRiMjBhODUwOGJiYWViYmEzY2MyMjU5ODcxZGVhOWQ0N2NiZWQ1M2E3ZDM3NDUzNzkxNmE0MTAifQ"
+        },
+        {
+          "resource": "repo://src/translator/sse.ts#L57-L71",
+          "version": "repo-lines-v1:sha256:8d29fe63c1192abd963dd78b8875729c79538d47af35253e44ee4cd6d38d878f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhMDAzOGNkYmI3NzA2MDdkZjQ3NTRlMzkxZGJkN2ZkZmM3YTIxMDc4N2E0NDcxNWQ4YzdiOGNlMWZlYzY3N2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyOTY5YmVjNjY4ZWI5N2E2OWJjOWI1ZDM5MzhmYWRhYzM3NDgzZmJiNDI0MWMzYmYzMTkyZDZlZmI3NmY5MGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmM2U1N2NjMDY4ZWU5ZDZjMjI4NTUwMzBkYjY1NDIyMjBkNzAwZjY2MzI4OTY5NDVhNzQxNjQzMzVmMjE1NDcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-25T08:22:49.293Z"
+  }
+}

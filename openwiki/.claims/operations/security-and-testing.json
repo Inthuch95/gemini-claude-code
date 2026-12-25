@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a4f8c3c41b9c91f0a5b0c6844b2f1708afe8214afdf1b2cffd72d6e4de7cbe83",
+  "claims": [
+    {
+      "id": "claim_82a4a38da6bd4cb28c8c788c56854ad8",
+      "statement": "scripts/security-check.ts scans src/ for aiplatform.googleapis.com and publishers/google/models references, allowlisting only src/utils/security.ts and exiting non-zero on any violation.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/security-check.ts#L29-L44",
+          "version": "repo-lines-v1:sha256:c8ffac571e0b530d5b44ababb3b026fdf880efda0c6cccd8eb88b2ccf40483ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5ODI4ODg2M2I1N2RiYTdmYjJhNTA0NDgzOWU0YWFhNzk3NTJhNTY5ZDFkZDYyYWNhMWQ2YzIzZWM1NWY3MjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwZThlNDA0NWM0ZTc5ZjQyMjdlYjY1NGE4MzY3ZTAwNDViYTJkMDUwYjdkZjQwNWM0ODQwMWMzMmVkMTNjYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0YzZlNTZlYWJhZGY3MTg5ZjU0NDdkZjlmOGM2NTQ5YzFmMDljYmNiN2Y5MTkzMWNjZmVlYjQ4MzU1Y2ExMjcifQ"
+        },
+        {
+          "resource": "repo://scripts/security-check.ts#L7-L13",
+          "version": "repo-lines-v1:sha256:7a3e817d46a5f66bbee62f6c51132d447d7fd05ee307a1761c7845dd417222e8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzkyYzc5NmEwMTZiZmM3NDQ5YjM3YmJiYzkyNTU0NGVkNDZhNmMyZTg2OTBjYThmNDY5YzZjMTA3MWRlOGYwMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODhmZTE5MDMwZjhkMjE1YWI0YmMxZmZhMDI4NWUyMTM2NzUxOTljMzY3ODk3NmExYjk4NzY2NmVhODgyZjNkNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmMyN2I0ZWRkNjY1ZTIwMWJjOWRlNmVhZmNkMmRiZjEyODY2ZDQ1OGUyOGQ0NTgyMWFiZGNjMzJjYTMyNDg3YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDIzMzM1NDExNjM1OWE0OWZhYjkxYWZhMmU2ZTUxNjU3NDhjM2I0NzJhNTBjM2ExOWNkMjA5YTRkYTcxMWIzMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9698e9b83f594e65835436b5cc8a6bb7",
+      "statement": "assertSafeApiBaseUrl requires HTTPS Google API hosts without embedded credentials and rejects both global aiplatform.googleapis.com and regional -aiplatform.googleapis.com Vertex AI endpoints.",
+      "evidence": [
+        {
+          "resource": "repo://src/utils/security.ts#L15-L41",
+          "version": "repo-lines-v1:sha256:3bc7d047d0eec85e06562692a969453947ec2947c21a763b82d3a74e09cb5f80:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyNDRhNjVlMTU2MWVlODFhZGI2MDU1YmY5NzQ5ODg3N2YwYzk0Y2FkYTE0NjJjZjJiYTdiMDliMDg3NWZlMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4N2JlNDgwYzc4ZTYxZjk1NTQ5ODM0ZDZiMzgwMTY0Y2EwMGJmN2Q4MzFkODUwNDhjMDQzYWJkYTkwMjliNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmYWVmZmNkOTEyNTc2MDlhZDk4ODZkNmIyZWMzNGIxOGNhYmY5ZGE5NDQ1NTc5N2I0MWU1MDk4NmI0ZjRlYzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f9e346766db4f1a93f7ce4fe4eb5cc7",
+      "statement": "redactSecrets scrubs ya29 access tokens, 1/ refresh tokens, Bearer headers, and sensitive token/key fields, and Logger passes every serialized JSON log entry through redactSecrets before writing to its sink.",
+      "evidence": [
+        {
+          "resource": "repo://src/utils/logger.ts#L19-L23",
+          "version": "repo-lines-v1:sha256:5a9388d7f50a027709e7f3a6b1acff22752b3fb4eb3976e08db96d4acd9bf8ad:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQ0ZjEyOTI3OTgzMDlmZDg1N2Q3YmE1MWRiMzY1YTgyZWZhNjEwZjZjNjFmNjViY2ZiNWNhOGZhODI2NDIwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODY4OGRhYWQ4MzRjNzkwNTY1M2QzMDE1NDU5OWI4OTliOTU1ZDQwNDBjNDQ3ZWE0NThmYzVmMzdhYWE1ZTIzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTk5M2JkZDY5NWJhMTQzY2NiNzBhNTkyYmE1YmEyNDZlYjA2ZjE0NjY0NjVkNzFjYjI4ZDNlNDJiZTM3NTQwYSJ9"
+        },
+        {
+          "resource": "repo://src/utils/security.ts#L43-L56",
+          "version": "repo-lines-v1:sha256:60ee2a013f6bce5150f60f7cfa7290666815ed796b8c369d03041c10ffcc3d08:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3MmNhYWYzYTg2YjUwMDMxYzcyODgxMmFmYWY1OTlmMTI5Yjg2ZDA2MzQ4MmJjZDcxMDBkMWZiN2NjYzZmYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmOTgzMmM0MzIzZmM1ZThiY2M4OTJlMTE4MDAwNjg0MDI2MjQ1ODlkMGE5ZjZlNGE4MjQwMjcyZDQ0Mjg4MjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlYWMyZmM3NDAzNDI5NDM5N2FlOTkwMjNjYjQ1ZTJkZjc1OTc4ZjVjMmQwMmYxMWM1MTRjZWI1MmI5N2UzNzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3a20c05867a94058a87f75585dd2410c",
+      "statement": "resolveCallbackHost restricts OAuth callback binding to loopback hosts (127.0.0.1, ::1, localhost), normalizing localhost to 127.0.0.1 and rejecting non-loopback addresses.",
+      "evidence": [
+        {
+          "resource": "repo://src/utils/security.ts#L1-L13",
+          "version": "repo-lines-v1:sha256:f05b2b132a8e0c905cc54dfcdd1da1b5d9052942ad950a473e09ff04b8052454:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0ZWI1MmJkZDlhMmI2ZDJiMWRkNTU5MDM2YjUyOTlmZWNmZmQ4N2MwYTE2OGVjYjhjZWM5MmQyOGJiMzg0ZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiMTI1YTAyMmI3YTViOWU3ZWVkNGFmNGUwM2VhMWVkZDE0MzdjZmFkNDFhZjkxNTRkZjg4OGRlMTlkZTllZTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-25T08:22:49.293Z"
+  }
+}

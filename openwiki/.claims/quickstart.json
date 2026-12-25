@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:bc8cef5a89d8724b07ae6bae4991690d738908a9504b34421c600fb4f9b9b865",
+  "claims": [
+    {
+      "id": "claim_703cc4c51d954fe29a620b252af8f072",
+      "statement": "gemini-claude-code requires Node.js >=22.15.0, has undici as its sole runtime dependency, maps the gemini-cc bin to ./src/cli/main.ts, and executes TypeScript directly without a build emit step using noEmit, allowImportingTsExtensions, and Node --experimental-strip-types.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L5-L20",
+          "version": "repo-lines-v1:sha256:8804d9686c1e819572e9b7f90bbaf23fa6b8c1fa606c8ffc4ea800ebbfedcc9d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1NmQ4MzA5MGM2ZmI5MzQ2M2FkNGYyZjg1ZjhjYTU1NzZmN2U4NWUxMjFkOTU4YTUzNzE4ZTIxZDlmNzZlNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyZTA3MjYzZTU5YThiN2ZhMDNjZjUzNWM0NDIzZjk4ZWUwNzk0ODg4ZmU2YzAxYTJkMDk4Y2Q5ZjJhZmNmZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmN2JkYmU2YmQxY2U2N2ZhMDU2YmI1OGU0ZDIyMTEzMTY4ODY5ZWIwYzY5OWI3YmY4YjNkMGYwZWIzOWJmMmUifQ"
+        },
+        {
+          "resource": "repo://tsconfig.json#L2-L14",
+          "version": "repo-lines-v1:sha256:14fabc6d1934909b1b49b2e4c4201abd76d8f562d91da1485620f576fb7cd907:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliMGNkOTc0ZWU2ZjM2NjYwMjI0MzRhNmRlODBkZDlmMTA3Zjk5MGYwZDk4MzM1ZjRkYWM2OWYwZGEyYWNkOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoxLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwYWEyODk1N2M4YTc0MDM2YTE1MzQ3NDBkMzIxMGVjMjk1NjY2ZWFmMmU2NWExNjdmNjJiZmMyODE5MWEyNjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_de2a7c36e7ac461185c6df67b0c7beaa",
+      "statement": "npm run check validates the repository by running tsc --noEmit, scripts/security-check.ts, and Node's built-in test runner across test/*.test.ts.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L12-L17",
+          "version": "repo-lines-v1:sha256:2aa58d9dc6bbc8574ac3aa501fce755054fe979bc589fff0acbb3756f5e8f307:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDZhMTU2ZmQ3NmZmOWU3MzVjOWFlZDE5NjIyN2RjM2JiMzMzYTNmMTY0MzllZGRiZGU5OTQ3ZDI4ZDAzYTQxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDRhNTQwY2M1ZTQ3NDc4YjNlY2M4ZDA3MTUzMDhiMThmNjNmYTE5NWQ0OTBlNDY1ZTk1MjVhZGNhOGYwNmViNiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-25T08:22:49.293Z"
+  }
+}

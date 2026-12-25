@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/protocol-translation.md": {
+      "pageVersion": "sha256:2b2d6f03e16d3f99fc85c66727d59c714c5ba1574d74cd00e99fc0e7e3f53a1b",
+      "completedBy": "pi",
+      "completedRunId": "5c4ca5fc-47a3-4aa1-8e6a-95f1442db0c6",
+      "gitHead": "90f4030db809579bb316d9c2d6b65c8bf4e9c544",
+      "sourceFingerprint": "sha256:0834a592a40ce566382497c236c2b38b022b8b2a0386682553603642c921da38"
+    },
+    "/openwiki/architecture/proxy-and-streaming.md": {
+      "pageVersion": "sha256:cb567b80d15736782b11f2cc9d91fa50f8d97bcbe698376f646513302f889a2d",
+      "completedBy": "pi",
+      "completedRunId": "5c4ca5fc-47a3-4aa1-8e6a-95f1442db0c6",
+      "gitHead": "90f4030db809579bb316d9c2d6b65c8bf4e9c544",
+      "sourceFingerprint": "sha256:0834a592a40ce566382497c236c2b38b022b8b2a0386682553603642c921da38"
+    },
+    "/openwiki/integrations/cli-and-image-mcp.md": {
+      "pageVersion": "sha256:7b06a3bf54286fad0fbcac960a182149cf3ae146f8f394aceb263a554398d062",
+      "completedBy": "pi",
+      "completedRunId": "5c4ca5fc-47a3-4aa1-8e6a-95f1442db0c6",
+      "gitHead": "90f4030db809579bb316d9c2d6b65c8bf4e9c544",
+      "sourceFingerprint": "sha256:0834a592a40ce566382497c236c2b38b022b8b2a0386682553603642c921da38"
+    },
+    "/openwiki/operations/security-and-testing.md": {
+      "pageVersion": "sha256:a4f8c3c41b9c91f0a5b0c6844b2f1708afe8214afdf1b2cffd72d6e4de7cbe83",
+      "completedBy": "pi",
+      "completedRunId": "5c4ca5fc-47a3-4aa1-8e6a-95f1442db0c6",
+      "gitHead": "90f4030db809579bb316d9c2d6b65c8bf4e9c544",
+      "sourceFingerprint": "sha256:0834a592a40ce566382497c236c2b38b022b8b2a0386682553603642c921da38"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:bc8cef5a89d8724b07ae6bae4991690d738908a9504b34421c600fb4f9b9b865",
+      "completedBy": "pi",
+      "completedRunId": "5c4ca5fc-47a3-4aa1-8e6a-95f1442db0c6",
+      "gitHead": "90f4030db809579bb316d9c2d6b65c8bf4e9c544",
+      "sourceFingerprint": "sha256:0834a592a40ce566382497c236c2b38b022b8b2a0386682553603642c921da38"
+    },
+    "/openwiki/upstream/auth-and-backends.md": {
+      "pageVersion": "sha256:3d14dc457221dbae4861b46b5c310abcdeef4e49b8607a31f5d5ef4407191a40",
+      "completedBy": "pi",
+      "completedRunId": "5c4ca5fc-47a3-4aa1-8e6a-95f1442db0c6",
+      "gitHead": "90f4030db809579bb316d9c2d6b65c8bf4e9c544",
+      "sourceFingerprint": "sha256:0834a592a40ce566382497c236c2b38b022b8b2a0386682553603642c921da38"
+    }
+  }
+}

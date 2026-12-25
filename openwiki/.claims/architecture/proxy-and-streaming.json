@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:cb567b80d15736782b11f2cc9d91fa50f8d97bcbe698376f646513302f889a2d",
+  "claims": [
+    {
+      "id": "claim_7cc2a85ad09648f4972c4fb887b90a6c",
+      "statement": "startProxyServer binds strictly to loopback 127.0.0.1, exposes GET /health without authentication, and enforces exact local authToken matching via x-api-key or Authorization Bearer headers on all /v1/* routes.",
+      "evidence": [
+        {
+          "resource": "repo://src/server/server.ts#L118-L133",
+          "version": "repo-lines-v1:sha256:c09ea1158f240c8e8063a7ba528411b002945286d1dcf5f74645978a724c5608:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4ZjRmYmQ1OTEyNGNiNmQ1NGFiYzQ5MzgxNDhiNjkyYjBhOTE0ZmI2YTgzYTc5YzFiZjcwMDM2ODNmYzQ2NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjM2M4ZGIzZDc2NjZjM2UwZmZlZGVkNjQxMGVkMzFhYzRkZjQyYWFmMGMwZWU2MGNmOWU3ZjA1NzhjMDYyYzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjZDYyOGM0ZmE5NGEzYzI0YWY5OWQyYjY0Y2I5ZDZlMWE3YWJkZWRjNTVmNjBhYmJhMzIyYThiODg4ZTllZTMifQ"
+        },
+        {
+          "resource": "repo://src/server/server.ts#L355-L366",
+          "version": "repo-lines-v1:sha256:2e93755a4b19c58b8120272c75bd74349252c466929e12cde6fd1d936fab85bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyYTAwNGI2NWViNTBhY2I2YmEyMzc1NzEwOTMwOTQyYmJjM2U3MzQ5M2FmOTVmMDE2OWI1NmE5MzYyZmM4OTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1NTk2MzIwNzM1OGJmMzdjNzcwZGQ4ZmVlMDJmOWRkM2Q4MThhNTg1Zjg1MDMwNDQyZWY4MDk1M2RlZDNmN2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkOTQ4ODdlN2JhMTdlYmI2OGQwY2MwZDRlMTc3NTdkNDM5ODEwMTRmMDBmZWJhNTNiOWQ4OWM1M2RmMGE2MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxZGM1ZjE4MTIzZjdlZjA5Mzk1OGEwZGEyNmU4M2Q4MjJiZmY3MDIxMGVlZWFkNmE4YmQwNTBlYjU5N2E2ZWMifQ"
+        },
+        {
+          "resource": "repo://src/server/server.ts#L60-L68",
+          "version": "repo-lines-v1:sha256:a5f8fef1a7dca99c6405d5e29c1697caff1d1bb259b3e4d396e7a8213baff4c4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM4Zjc2OWUzNjMyNWZjZWE3MDZlMTQ3MjFhOWEyNjBjZjFiMWQ4YmVlNzRmMTU0NzRiN2EzZWFkNTZhZjRiNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmQwZjJkM2EzYWFkYTI3NTg2NDU3OGQwYTQzOTE1NjM4ZDU0M2ZlY2EyYzk0ODU4ZGI5NDEyMTFlODZjZWYyYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjAyYmE4NzU4NDZhNzRlOGEwMzJkMTJkZTU1OWI2MTg1NTMwMjEyMTI2MTUwNGYyNDYzZjVjZmMyYWRhZDI1YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7616d16f9084460dad66540db1e6c688",
+      "statement": "POST /v1/messages/count_tokens estimates input tokens locally via estimateInputTokens using ceil(length/4) for text/tools, 4 tokens per message, and 258 tokens per image block with a minimum of 1.",
+      "evidence": [
+        {
+          "resource": "repo://src/server/server.ts#L135-L145",
+          "version": "repo-lines-v1:sha256:f59c3926a1cba111be8f0512580df889f0d7606d24384c741c881c280f288f4f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2MGUzZmUzNzY2NjZkOWY5NGU1YmExM2Q5NjM1MDI5ZWIyZjI4NjI1Yzk5NTg1MGY5Y2E3NTMwNzAyYjgxYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0YjlhMGIxNmI5OTEwYmFhNWQwYTRkY2FmZjhhNjBjNDI5NjMzYmYyYWUzY2JhY2M4MjAyOTA3NTgwZDEwY2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2NzJiYjEyNGQ1YjJmNGRkMmIwZWZiZWMzZThmNzY4YjBkNTQzZDY1OGY2NWVmNTQwZTNlMTYzYzBkZGY5YjYifQ"
+        },
+        {
+          "resource": "repo://src/utils/tokens.ts#L3-L49",
+          "version": "repo-lines-v1:sha256:4a8080f5ab1ac4bcb474d9894c4d9f2345b288bf0b20880d6d11b0b48b2b617c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5YThhMmZmNmM3ZmU0ZTIyNTNhNjRiZDkzZTJmM2QyZTRkYjc2YzcwMDM5NTQ0ODEzNTZjZjQ1N2IwYjU0NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5ZjQ5ZDQxY2Y5YmJiMTQxODBjNDEyMmFhNmZkY2VkMDFmYjVjMTg0MmQxM2ExMWM2YjllMTU5OGRlZTY3YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ff26a7d85bc34acfb4a225a65b3c7bef",
+      "statement": "For streaming POST /v1/messages requests backed by upstreamRes.bodyStream, the proxy flushes 200 text/event-stream headers immediately, incrementally decodes and translates Gemini SSE lines into Anthropic SSE events as chunks arrive, and aborts the upstream request when the client closes the connection early.",
+      "evidence": [
+        {
+          "resource": "repo://src/server/server.ts#L165-L168",
+          "version": "repo-lines-v1:sha256:473fdbfdb3d159c172502bda9fa7086dd036444128629eb3de04613aa5b7f2e3:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWMzNDA0M2IyMzVlMDE1MGE0MzkwMDVkZWU2OTVlODZhOTE5MTgwZWM2M2FhMGExZGQ1NGU3NGM3ZWQxNWJhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzE3YWYxMTAxYzk3YjdjMmY1MjU0MDc4MmU2MzRjYzQ0NDBmMGU5NzAzNDFlNTJmOTc1MjMxMWQ3OGI3ZDdkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjU4MWJhOTFlNWFiNmI1ZjkzNzNkMWU2ZjQ5NzVlNjkzY2MxNTgzOGU2Y2NmZjA3MWQzMTM0NGZjZmNiNDI3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmE2NzFmZjEwNWM1ZmRkOTJiNzgwMTY4YTk0MzVjOWE4MTVhODRjYjE2ZGRlY2RkOTdiMjk2YTE0NTlmNzFjNiJ9"
+        },
+        {
+          "resource": "repo://src/server/server.ts#L199-L205",
+          "version": "repo-lines-v1:sha256:521cf9d88f23d3e06c66f0ea78e5e987a844cbbbc8aba39b7667156099cd9960:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzgyNjVjYTUyN2Y1MTM5ZDAzNDJkMTNlMDEyZTM2MjhjZjY2MDliMjU1ZmQxM2E3NTBmMjVlZGY4YTA0MGMzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTljMTM1OTA2NjU2MzIzZDFjNWVhNDE2NTRlZTY2YWZiNTg1YWNkY2ZhZWFjYTEyMWQ1ZTMwYmYxOTNlZWRkNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTUyYTc5NTdlYzMyOWNiYmYwYWM4MzUxYTM3YThkMTczNjcyMDgwZWExYWQyYzM1OGI3YTE5MWNlMWFlNGJlYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2YzNjJiMTdiMmE4ZmE3OTBkNGY4YjQwZGY4YmIyM2IwMGNkYjMwN2U4YjlhN2ExZTg4ZDJmNWYxMGNlNGRlNiJ9"
+        },
+        {
+          "resource": "repo://src/server/server.ts#L234-L293",
+          "version": "repo-lines-v1:sha256:797eb3c636cf21f79ee835a1db2719baa49b9c37953d55edc2116735c9e9c1a0:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxOWNiOTcyZTRhY2U1MTE1ODMwMzU2MjU3MDYzYTEyYjUyMmUyZjNmYjYxNmM0NTdkNTMyMGY3YjY5ODk2MTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxM2EwMDk4OGNjODBlYTYwYTIxNjQ2NTYwOTk3YTdiZjcwNDE2YmM2ZGUyMjAxZmZhMGQwMWU4NjI4OTIyNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkNjM0YWE1NTM2YjA5NTJkMmUyMjE3YTc0NDk2N2M1NGYzYjZkMTFhNmZhZWM3NzI2ZGM0YjRmMWMwNDVjNzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_605dc939f29d495cb98ec2c8192cd369",
+      "statement": "Upstream HTTP failures preserve their status code in redacted Anthropic error envelopes, mapping 429 to rate_limit_error, 401 and 403 to permission_error, and other statuses to api_error.",
+      "evidence": [
+        {
+          "resource": "repo://src/server/server.ts#L214-L230",
+          "version": "repo-lines-v1:sha256:b3d3dc7e71df040e5b8f6e51b2e8e42e0c65db678607ae94f5472b3a873192e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViMTUwZjFjZDU1MGE4NzUyM2JhYjBlNmVhMDJkNTU4YWQ1YjlmYjBkMGM1ZDQzNDY4OGQ0NzM2ZWIwYTA0ZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0NWJjNWMxNTJiNGZlOGQyYTFhNzQ5MGE0YmE1YWJmOGRiMDRmZDA0ZGY4YmU3ZDQ0ZWZlOTE0MzA4ZDUzMTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxM2EwMDk4OGNjODBlYTYwYTIxNjQ2NTYwOTk3YTdiZjcwNDE2YmM2ZGUyMjAxZmZhMGQwMWU4NjI4OTIyNjAifQ"
+        },
+        {
+          "resource": "repo://src/server/server.ts#L48-L58",
+          "version": "repo-lines-v1:sha256:f8638782ad2f78377f3d24f7255e316e7c948eb11c52feb66ad93f2c9ee5bdaf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1NDMwYTVjNjAyZmRjMWM4MGU4M2QzM2ZlZjNkYjk4MjMzYTZjZjk3MzZlNDMxYzdlYjMzNWUyNGY2YmZiY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkMDc5MmVkNjM0OGE0OWVhMjk5Yjk1M2JhYTk5ZjBhYzllZmRmMjRhMDNjY2UyNmJjMjcwZmQzNjU5MjJlOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxOTAzZWJiYzQ0NmUzY2Q2YWE0YTQ0NjBlZmViYjZlY2U2YWIxOWI5MDg5ZDgxYWMzYmI2ZmIwNjllZjg2ZGEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-25T08:22:49.293Z"
+  }
+}

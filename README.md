@@ -81,3 +81,28 @@ claude
 | `claude-opus-*` | `gemini-4-neon` | `medium` |
 | `claude-sonnet-*` | `gemini-4-argon` | `medium` |
 | `claude-haiku-*` | `gemini-4-hydrogen` | `medium` |
+
+## Image Generation
+
+Generate images using your signed-in `gemini-cc` Google account (defaults to `gemini-3-pro-image` / Nano Banana Pro).
+
+### CLI
+
+```bash
+gemini-cc image "a golden retriever driving along a coastal road at sunset" \
+  --aspect-ratio 16:9 \
+  --out ./generated-images/dog.png
+```
+
+- `--model <id>` — Gemini image model ID (default: `gemini-3-pro-image`)
+- `--aspect-ratio` / `--aspect <ratio>` — `1:1`, `2:3`, `3:2`, `3:4`, `4:3`, `4:5`, `5:4`, `9:16`, `16:9`, or `21:9`
+- `--out` / `-o <path>` — output file or directory (default: `./generated-images/image-<timestamp>.<ext>`)
+
+### Claude Code MCP Tool
+
+`gemini-cc mcp` runs a stdio MCP server exposing the `generate_image` tool (`prompt`, `aspectRatio`, `model`, `outputPath`). Register it with Claude Code:
+
+```bash
+claude mcp add gemini-image -- gemini-cc mcp
+```
+

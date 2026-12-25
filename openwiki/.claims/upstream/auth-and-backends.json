@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:3d14dc457221dbae4861b46b5c310abcdeef4e49b8607a31f5d5ef4407191a40",
+  "claims": [
+    {
+      "id": "claim_d354c3653e284a6cb85bc44a413e75b9",
+      "statement": "Config and account files are stored under ~/.config/gemini-claude-code (overridable via GEMINI_CC_CONFIG_DIR) using writePrivateJson, which creates 0o700 directories and atomically renames 0o600 temp files over targets.",
+      "evidence": [
+        {
+          "resource": "repo://src/upstream/config.ts#L19-L23",
+          "version": "repo-lines-v1:sha256:fd9a5e4738d23ab7c706168efeb9c60db72b48db0cfe1aeb6b33e7184a956092:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODU4Yzk3NTk3MWE4NTkxOTI5MDkzYWY3OTBhMmZkZDA0MDcwMmJhNjE3MGE1ZGIyNGY5NzA3YjRkMGQ5ZTkwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmEzOGVlOWNjNzNjOWYxZjJjOGY4YzU2ZDAwYmQwMGRlNWIwNzM2OWYxMmUwODBhYmJkNzljOGM0Mzc1NmMxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjNmZGY4ZGZlMWJlMDkxZjZkNjczN2M2NzQwYjdiMDIyNWEyOTFiNzYwMWRiY2YwNGE0N2MwMzc4MzM0MmI4NSJ9"
+        },
+        {
+          "resource": "repo://src/upstream/config.ts#L40-L47",
+          "version": "repo-lines-v1:sha256:cc70a68b5f2fde83cb287c63280f37242fbf517b793f16c055a03357ded52201:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjkyZTNlMTk2MTE3ZTZjYjg2MGRhM2RmOTBhZDc0MjllZTBmODkzYTI5OTU2NGZkOTJjMThiYzBmYTEyMmViNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI1ODBlOTY0ZjgzYTQ3M2Y0M2Q0NDM4NDYyOTQ5ZDY4YjU2MDBmZGE3ODdmMTYzNzQ1ZDAwZGU4OWNiZjM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWExNGVlMmM3NTg1MTk5NjU5ODE1ZGQwYzVhY2IxZWMxOGY1MTViZWQzMTlmNzMwNWYyMzIxMmZhYmNiZTZiYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_703a9e57b884458bba54ab8501531f75",
+      "statement": "loginWithGoogleOAuth runs a Google OAuth2 PKCE S256 flow with a loopback callback server on port 51121 (/oauth-callback, 5-minute timeout), validates state, exchanges the code and verifier at oauth2.googleapis.com/token, and resolves email via Google userinfo.",
+      "evidence": [
+        {
+          "resource": "repo://src/upstream/oauth.ts#L161-L201",
+          "version": "repo-lines-v1:sha256:1ee754a003f48ae95bd13b85a90bcd9ecb83dc7d48dd42438c7aa0f9b75b118b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhYTE1YjQzOTg0NWQ2ZGQ5MWRkYTEzMDJlNjNmZGQ3M2Q5ZWEyZmJlMGMzMWI5NDlkMTAxNzc4NzE1NDczNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmODI5NjRjNTg3MjYxMGJmMmQ1MTBmOWM1N2YwYmJlOGM3Y2JlYWFkMjdjM2Y5YmE4ZjNiYmQyNTA2MThhY2IifQ"
+        },
+        {
+          "resource": "repo://src/upstream/oauth.ts#L34-L52",
+          "version": "repo-lines-v1:sha256:b73c3c3706cbe5e839c6e01bffced07546f5dac880bef1b56a174fc76a6a9ad0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZDdmMDI4ZGE2MzEwZTc2OWNiNDFkZjk5N2ExODdlYmUzZDk3MDdkNDNmOWNiMDc4ZTUwMzUyYTU5NDMwOTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4NDA4MzdkMzE0OTRjNzVlZTBlNTExZThmNWFjMWMzMGE2Yjc1NTcwNTg4NTFiNTI0OTA1NDE0M2MxYzc3ZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4ODM4M2YwNmQ5OTFkMzkzYjFhNWEzYjQ0NzdmMmRjMTAxNDQ3YzUyMTZmNTc0NzM0YzQ0YTNlMzc1NDZmZTIifQ"
+        },
+        {
+          "resource": "repo://src/upstream/oauth.ts#L7-L12",
+          "version": "repo-lines-v1:sha256:0738caeeb10f2bc5b47419c13bb3a7a74cf491b09665d59c43f1607d73862434:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWY0NzI2NGEwNDc2NjU0MGNlNmQzNDNjZDIwOTg1MjEwZDJkMmJhYTgzZTg5NjM5OGIyMTY3YWFjNTc1M2E2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk1NDY2ZTdiZjYwYjRlOGQ3MGQzZjk0NzQ1OGU0NTEwYzIzNDdiN2ZkYjIwOTE4ODkzZTVhNTNjMDEwZGM1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTY5Y2MwYjFkZWM2YWUyMTE5NDdkZTFmYWE1OWIwYzZmZGM5ZjY1YmI3ZmU3MzAyYzFkNDVhOGEwM2RhNDFmNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmFkMWM4NDQzZWMwMTM2ZTc5ZTkyNzE3MDUwZmRhMDg3MzhiODEwM2VlYjY4MzNjNGUxZDgwOTk1Y2NiYThhYiJ9"
+        },
+        {
+          "resource": "repo://src/upstream/oauth.ts#L76-L146",
+          "version": "repo-lines-v1:sha256:0bc864cbc23dbca44470e688f93256299933761b07ed4218187771f88efd8bcd:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4YmZkZTM3MzI0MTVjMzM0NmQxZjBjMTc1MjQxYjRjNjg1NzIyYTQxNzI4OTRjZmNlZjgxYzBjZDMzMGY2ODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5NTM1YWZhOTIxYThhMjk1NzJjYzIwZTIwMGNmNjkwYTIwNTJkZThkNmY1NjlmZGM0MTY4ZTEyM2ZjYjY5OWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkYjY4Y2EwMmI3MDdmNWFjMjMzMDA1Y2NhMzc2NDM4M2Y0NzNmMDIxMzU0ZjA0ZWYxMDJiODMzZDkwMDA2YzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_643334fef70345849d2ab32a03ddf04e",
+      "statement": "ensureFreshAccount proactively refreshes access tokens within 5 minutes of expiry (REFRESH_SKEW_MS), and failoverToNextAccount applies a 60-second cooldown to a 429-limited account before switching to the least-recently-used non-rate-limited account.",
+      "evidence": [
+        {
+          "resource": "repo://src/upstream/accounts.ts#L13-L14",
+          "version": "repo-lines-v1:sha256:f88bc6bae7638fa24b97822d461c1f753c2fc2851c79b1e63a30ca26707fe571:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTBmM2ZhMWM4MWViOGE0ZTg2OGRiMDk0ZjFkYWU3OGMxNzA2OWM0ZTA0ZmZhOWQ5Y2M4M2Q5MjBjOTI0NmFkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTYxOGE0ZTJlZTBjYmRiODIwMGI0YWMyOGY3M2Q3ZjRlOTViMGE3OTg1NzNiZTRiNGZiMTIxYTlhODcwMzA3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTFjZTA3YWIyZWJjN2MzNzRlZjJhNWI4MzRiMzQ4YzdmYzJlZDZiMWQ1MDgxYmNlNjNhNTRkZmVmZWE0Njg1MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDIwZTJlYzRkOTBkMjAyYWU4OWI0YmI5OGNjMTUzZGFkNzE0YTZmN2RhNTEyZGRkNzViZWIyMGVlYzc5ZTU5OCJ9"
+        },
+        {
+          "resource": "repo://src/upstream/accounts.ts#L143-L194",
+          "version": "repo-lines-v1:sha256:db1ae7c87f5a6d4650f9b50412829aae6f9843cefc2f631e34661ee6819e274a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5NmI1YWU1YWViZWZkNmY5NjAyMTczZDQ2ZTU4NjE3MThmZDY3NWE3MjFlMzhlYjc3ZTA2ZThiMGVmYmRiNzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjZDY5MjdkNWIxMWE2YTA1ODNiMDZlYmRhNDBhMmE1YTE5MzIzZGJmYTc5Nzk3NTI4ZmZhZTI1ZDI0MmM1YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6ed4f5200fe4c42b4516875ec51a975",
+      "statement": "loadCodeAssistProject and resolveBusinessLicense cache discovered Subscription project IDs and Enterprise license userTier/location tuples in memory for 10 minutes, with Enterprise falling back to GEMINI_CC_USER_TIER (gcp-ge-standard-tier) and GEMINI_CC_LOCATION (global).",
+      "evidence": [
+        {
+          "resource": "repo://src/upstream/client.ts#L13-L23",
+          "version": "repo-lines-v1:sha256:7afe1fff7d4f5a5480ce8f40d143ff8384ead4cce59b2e1026e3ed96f6ee82b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5ZTJhZmVkNmJkMWFhMGQyYjFlYmNjNmRjYWFkYTZmZWMyODc2OWNlNGRhNmM1NGM2ZjIxNTY2NmM0NDFhNDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhNDBmMDc3MzUwMjVkNGEyY2UzM2ZlNzUwOTU4MjA4OGIzMmQzZGZjYmViNWM0NGFiMDY5YTI3YmVlZTAwN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0MTc1ODg4MmM1NjM4Mzg1NzdjMmQ2OTNlZjllMWQxZDgzY2RmZDU0ZjZkMDNlODVmMTZhZmNmY2U2OThjOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjOGRmMjIwOTdkZWI5MmFiYTBhZWRhOGY1NTNhNjhlN2QzOTgwZWJiNWY1YWFlMDhhNWE5OGRlMmNlZGYxYzIifQ"
+        },
+        {
+          "resource": "repo://src/upstream/client.ts#L25-L101",
+          "version": "repo-lines-v1:sha256:f033dd219fbd71a142f4f10f02c21884b3a4aa2fbb2f1159c2519a39db99f1c7:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmZDVjMTQ5NWQyNmQzZDk4OTljNmIzNzE4NzI5MTBjNjkwYzBkYWE5OGYxYmVmOWQ3ZDYyODA3N2Y2OGNiOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3YmY1MmNjMDAwMzg3ZjFiMjUyYjRkN2E2ZmMzYzBiY2NjY2U2NmU0Zjc2NGYzMjNlNTFlYWNhODc3YjhlZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3Yjg0MjI4ZjNlNjhlZWY5ZTkzMjNhMGU0MGZhOTgwODNlZGNlM2NkYjdkZWJlNWI4MGNlNTQ4YTZiZjg3YzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6c3550faff2546ccb47bcf6e4c1881ee",
+      "statement": "sendUpstreamRequest validates endpoints via assertSafeApiBaseUrl, retries across untried linked accounts on HTTP 429, returns res.body directly as bodyStream on 2xx streaming requests, and surfaces non-429 errors directly with redacted bodies without backend fallback.",
+      "evidence": [
+        {
+          "resource": "repo://src/upstream/client.ts#L103-L108",
+          "version": "repo-lines-v1:sha256:8ce703cee8d5c58e53f097dc522e221f026a12999baf63ac8de3a57203761e62:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTY2YjI3YjIxYjNmN2EyZWU1YTQ1MTYwZmM3MjQwZWM1MjcxMWFhMDUyMmQyNTkzMjJhYjcyYzAxOGRjNjMwMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmY0NWQ1YzBmMGI5YTIwZjc5ZDQyNTNiMWNkYjNjZjZjZmFjMjE0YmFhZDA2MGUzNmM2NjA4ZjJhOTNkNGY4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjdlYzE1NzVkNzVlM2NiY2I3NjNmMDFiOTcwN2I0NjE4NDA2YmE4YzE2NTQ0ODg2NTVmZDBiMjg2ZDdmYWQ1MiJ9"
+        },
+        {
+          "resource": "repo://src/upstream/client.ts#L123-L196",
+          "version": "repo-lines-v1:sha256:6e72445deb18f7272db1397cf9d21775feaed4072d20250259f963b30a233ff0:eyJzZWxlY3RlZExpbmVDb3VudCI6NzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5ZWMwNDIyYzA5NGFkZjg4NjkzNGRiODY2ZmYzMTQxYWRiZmQwMjc3YjU0OGFjYWY3YmExZGRiYTZlZjJiMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyNTRjMDE4ZjcyMWFmOTZlNjNjY2NmZTdkMTA0NzcxYjA4Mjc3NDlmYjIwNGJiODhjNmYzNmMzZGM0NWM1MjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-25T08:22:49.293Z"
+  }
+}
