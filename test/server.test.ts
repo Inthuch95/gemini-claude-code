@@ -80,6 +80,86 @@ describe("server/server", () => {
     }
   });
 
+  it("streams thinking and text chunks incrementally as upstream yields them", async () => {
+    let releaseSecondChunk!: () => void;
+    const secondChunkGate = new Promise<void>((resolve) => {
+      releaseSecondChunk = resolve;
+    });
+
+    async function* fakeUpstreamStream(): AsyncGenerator<Uint8Array> {
+      const encoder = new TextEncoder();
+      const first = `data: ${JSON.stringify({
+        candidates: [{ content: { parts: [{ thought: true, text: "Step 1 reasoning" }] } }],
+      })}\n\n`;
+      yield encoder.encode(first);
+
+      await secondChunkGate;
+
+      const second = `data: ${JSON.stringify({
+        candidates: [{ content: { parts: [{ text: "Final answer" }] }, finishReason: "STOP" }],
+        usageMetadata: { promptTokenCount: 20, candidatesTokenCount: 5, thoughtsTokenCount: 15 },
+      })}\n\n`;
+      yield encoder.encode(second);
+    }
+
+    const proxy = await startProxyServer({
+      authToken: "local-secret-123",
+      upstreamCaller: async (opts) => {
+        assert.equal(opts.stream, true);
+        return {
+          ok: true,
+          status: 200,
+          endpoint: "https://businessaicode.googleapis.com",
+          accountId: "user@example.com",
+          headers: {},
+          bodyText: "",
+          bodyStream: fakeUpstreamStream(),
+        };
+      },
+    });
+
+    try {
+      const res = await fetch(`${proxy.baseUrl}/v1/messages`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": "local-secret-123",
+        },
+        body: JSON.stringify({
+          model: "claude-opus-4-6",
+          max_tokens: 128,
+          stream: true,
+          messages: [{ role: "user", content: "think" }],
+        }),
+      });
+      assert.equal(res.status, 200);
+      assert.ok(res.body);
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let received = "";
+      let released = false;
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        received += decoder.decode(value, { stream: true });
+        if (!released && received.includes("Step 1 reasoning")) {
+          released = true;
+          releaseSecondChunk();
+        }
+      }
+
+      assert.equal(released, true, "client should receive thinking_delta before upstream completes");
+      assert.match(received, /"type":"thinking_delta"/);
+      assert.match(received, /"type":"text_delta"/);
+      assert.match(received, /Final answer/);
+      assert.match(received, /event: message_stop/);
+    } finally {
+      await proxy.close();
+    }
+  });
+
   it("surfaces Enterprise 403 as Anthropic error envelope with redacted secrets", async () => {
     const proxy = await startProxyServer({
       authToken: "local-secret-123",

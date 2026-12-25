@@ -53,4 +53,5 @@ export interface UpstreamResponse {
   accountId: string;
   headers: Record<string, string>;
   bodyText: string;
+  bodyStream?: AsyncIterable<Uint8Array>;
 }

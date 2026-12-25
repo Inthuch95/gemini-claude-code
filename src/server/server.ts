@@ -75,19 +75,24 @@ async function readBody(req: IncomingMessage): Promise<string> {
   return Buffer.concat(chunks).toString("utf8");
 }
 
+function parseGeminiSseLine(line: string): GeminiStreamChunk | undefined {
+  const trimmed = line.trim();
+  if (!trimmed.startsWith("data:")) return undefined;
+  const data = trimmed.slice(5).trim();
+  if (!data || data === "[DONE]") return undefined;
+  try {
+    const parsed = JSON.parse(data) as GeminiStreamChunk & { response?: GeminiStreamChunk };
+    return parsed.response ?? parsed;
+  } catch {
+    return undefined;
+  }
+}
+
 function parseGeminiSseChunks(bodyText: string): GeminiStreamChunk[] {
   const chunks: GeminiStreamChunk[] = [];
   for (const line of bodyText.split(/\r?\n/)) {
-    const trimmed = line.trim();
-    if (!trimmed.startsWith("data:")) continue;
-    const data = trimmed.slice(5).trim();
-    if (!data || data === "[DONE]") continue;
-    try {
-      const parsed = JSON.parse(data) as GeminiStreamChunk & { response?: GeminiStreamChunk };
-      chunks.push(parsed.response ?? parsed);
-    } catch {
-      // ignore malformed SSE keepalive frames
-    }
+    const chunk = parseGeminiSseLine(line);
+    if (chunk) chunks.push(chunk);
   }
   if (chunks.length === 0 && bodyText.trim().startsWith("{")) {
     try {
@@ -157,6 +162,11 @@ export async function startProxyServer(options: ProxyServerOptions): Promise<Run
 
       logger.debug("wire.request", { requestId, runtimeModelId: route.runtimeModelId, geminiBody });
 
+      const abortController = new AbortController();
+      res.on("close", () => {
+        if (!res.writableEnded) abortController.abort();
+      });
+
       let upstreamRes: UpstreamResponse;
       try {
         let resolvedProject = cfg.projectId;
@@ -190,8 +200,11 @@ export async function startProxyServer(options: ProxyServerOptions): Promise<Run
           path: upstreamPath,
           method: "POST",
           body: upstreamBody,
+          stream: Boolean(body.stream),
+          signal: abortController.signal,
         });
       } catch (err) {
+        if (abortController.signal.aborted) return;
         const msg = err instanceof Error ? err.message : String(err);
         logger.error("upstream.exception", { requestId, error: msg });
         sendAnthropicError(res, 502, "api_error", msg);
@@ -216,8 +229,82 @@ export async function startProxyServer(options: ProxyServerOptions): Promise<Run
         return;
       }
 
-      const chunks = parseGeminiSseChunks(upstreamRes.bodyText);
       const sse = new AnthropicSseTranslator(body.model, `msg_${requestId}`, signatureCache);
+
+      if (body.stream && upstreamRes.bodyStream) {
+        res.writeHead(200, {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "Cache-Control": "no-cache",
+          Connection: "keep-alive",
+          "X-Accel-Buffering": "no",
+        });
+        res.flushHeaders();
+
+        const decoder = new TextDecoder();
+        let buffer = "";
+        let finishReason: string | undefined;
+
+        const processLine = (line: string) => {
+          const chunk = parseGeminiSseLine(line);
+          if (!chunk) return;
+          const candidateFinish = chunk.candidates?.[0]?.finishReason;
+          if (candidateFinish) finishReason = candidateFinish;
+          for (const evt of sse.pushChunk(chunk)) {
+            res.write(formatSseEvent(evt));
+          }
+        };
+
+        try {
+          for await (const rawChunk of upstreamRes.bodyStream) {
+            if (abortController.signal.aborted) break;
+            buffer += decoder.decode(rawChunk, { stream: true });
+            const lines = buffer.split(/\r?\n/);
+            buffer = lines.pop() ?? "";
+            for (const line of lines) {
+              processLine(line);
+            }
+          }
+          buffer += decoder.decode();
+          if (buffer.trim()) {
+            for (const line of buffer.split(/\r?\n/)) {
+              processLine(line);
+            }
+          }
+
+          if (!abortController.signal.aborted) {
+            for (const evt of sse.finish(finishReason)) {
+              res.write(formatSseEvent(evt));
+            }
+            res.end();
+          }
+        } catch (err) {
+          if (!abortController.signal.aborted) {
+            const msg = redactSecrets(err instanceof Error ? err.message : String(err));
+            logger.error("upstream.stream_error", { requestId, error: msg });
+            res.write(
+              formatSseEvent({
+                event: "error",
+                data: { type: "error", error: { type: "api_error", message: msg } },
+              }),
+            );
+            res.end();
+          }
+          return;
+        }
+
+        logger.info("request.complete", {
+          requestId,
+          requestedModel: body.model,
+          mappedModel: route.runtimeModelId,
+          endpoint: upstreamRes.endpoint,
+          status: 200,
+          latencyMs: Date.now() - startMs,
+          usage: sse.getUsage(),
+        });
+        return;
+      }
+
+      const chunks = parseGeminiSseChunks(upstreamRes.bodyText);
       const events = chunks.flatMap((chunk) => sse.pushChunk(chunk));
       const finishReason = chunks.at(-1)?.candidates?.[0]?.finishReason;
       events.push(...sse.finish(finishReason));

@@ -114,6 +114,8 @@ export interface UpstreamRequestOptions {
   headers?: Record<string, string>;
   mode?: BackendMode;
   baseUrlOverride?: string;
+  stream?: boolean;
+  signal?: AbortSignal;
   fetchImpl?: typeof undiciFetch;
   refreshFn?: (creds: OAuthCredentials) => Promise<OAuthCredentials>;
 }
@@ -142,15 +144,16 @@ export async function sendUpstreamRequest(
         ...(options.headers ?? {}),
       },
       body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+      signal: options.signal,
     });
 
-    const bodyText = await res.text();
     const headers: Record<string, string> = {};
     res.headers.forEach((value, key) => {
       headers[key.toLowerCase()] = value;
     });
 
     if (res.status === 429) {
+      const bodyText = await res.text();
       const next = await failoverToNextAccount(account.accountId, undefined, refreshFn);
       if (next && !attempted.has(next.accountId)) {
         account = next;
@@ -165,6 +168,20 @@ export async function sendUpstreamRequest(
         bodyText: redactSecrets(bodyText),
       };
     }
+
+    if (res.ok && options.stream && res.body) {
+      return {
+        ok: true,
+        status: res.status,
+        endpoint,
+        accountId: account.accountId,
+        headers,
+        bodyText: "",
+        bodyStream: res.body as AsyncIterable<Uint8Array>,
+      };
+    }
+
+    const bodyText = await res.text();
 
     // AD-1: Enterprise 403/404 and all other non-429 responses surface directly without backend fallback.
     return {
